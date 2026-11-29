@@ -1,0 +1,15 @@
+{
+  "name": "nova-rift-game",
+  "version": "1.0.0",
+  "description": "NOVA RIFT — Fast-paced space arcade game",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["game", "arcade", "space"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@vercel/speed-insights": "^2.1.1"
+  }
+}
