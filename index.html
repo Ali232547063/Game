@@ -419,6 +419,12 @@ body[data-state="paused"] .hud {
   }
 }
 
+@media (max-width: 640px) {
+  body[data-state="playing"] .dash-btn {
+    display: flex;
+  }
+}
+
 /* Overlay / screens ------------------------------------------------------- */
 
 .overlay {
@@ -1835,9 +1841,10 @@ window.NR = window.NR || {};
       if (input.consumeDash()) this.tryDash(axis, input.pointer, game);
 
       if (this.dashT > 0) {
-        this.dashT = Math.max(0, this.dashT - dt);
-        this.x += this.dashDx * DASH_SPEED * dt;
-        this.y += this.dashDy * DASH_SPEED * dt;
+        const dashStep = Math.min(dt, this.dashT);
+        this.dashT = Math.max(0, this.dashT - dashStep);
+        this.x += this.dashDx * DASH_SPEED * dashStep;
+        this.y += this.dashDy * DASH_SPEED * dashStep;
         this.vx = this.dashDx * 680;
         this.vy = this.dashDy * 680;
         this.control = 'dash';
@@ -3411,8 +3418,7 @@ window.NR = window.NR || {};
         if (enemy.dead) continue;
         const rr = enemy.r + p.r * 0.8;
         if (NR.dist2(enemy.x, enemy.y, p.x, p.y) < rr * rr) {
-          enemy.damage(2, this);
-          p.hit(this);
+          if (p.hit(this)) enemy.damage(2, this);
           if (!p.alive) return;
         }
       }
